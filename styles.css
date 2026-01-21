@@ -1,0 +1,239 @@
+/* styles.css */
+
+:root {
+    
+  --primary-color: #005acf;   /* blue for Add button */
+  --done-color: #009b24;      /* green for Done */
+  --remove-color: #db0016;    /* red for Remove */
+  --bg-color: linear-gradient( 135deg,  #000000 0%, #2c2c2c 45%,  #4d4d4d 50%,  #2c2c2c 55%,   #000000 100%);
+  --card-bg: #ffffff;         /* task card background */
+  --text-color: #ff0000;      /* dark text */
+  --text-muted: #6c757d;      /* muted text */
+  --border-radius: 6px;
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+#addBtn {
+  width: 90px;      /* 🔁 change width here */
+  height: 45px;      /* 🔁 change height here */
+
+  font-size: 15px;   /* optional: text size */
+  font-weight: 600;
+  border-radius: 20px; /* optional: rounded look */
+
+  animation: floatButton 2.5s ease-in-out infinite;
+}
+
+.container {
+  max-width: 480px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 12px;
+  margin-top: 100px;
+}
+
+.counts {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.separator {
+  margin: 0 8px;
+  color: var(--text-muted);
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.input-row input[type="text"] {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #ced4da;
+  border-radius: var(--border-radius);
+  font-size: 14px;
+}
+
+.input-row button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  background-color: var(--primary-color);
+  transition: background-color 0.2s;
+}
+
+.input-row button:hover {
+  background-color: #1558b0;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.task-text {
+  flex: 1;
+  font-size: 14px;
+  word-break: break-word;
+}
+
+.btn-group {
+  display: flex;
+  gap: 6px;
+  margin-left: 12px;
+}
+
+.btn {
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--border-radius);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn.done {
+  background-color: var(--done-color);
+}
+
+.btn.remove {
+  background-color: var(--remove-color);
+}
+/* 🔥 Fire animation container */
+#fire-container {
+  position: fixed;
+  bottom: 90px;        /* keeps fire above Add button */
+  right: 50%;
+  transform: translateX(50%);
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* 🔥 Fire particle */
+.fire {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle, #fff176, #ff9800, #e53935);
+  border-radius: 50%;
+  animation: floatFire 3.5s ease-out forwards; /* ⏳ slower */
+  opacity: 0.9;
+  filter: blur(0.5px);
+}
+
+/* 🔥 Slower & longer floating animation */
+@keyframes floatFire {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-220px) scale(0.4); /* ⬆ floats higher */
+    opacity: 0;
+  }
+}
+/* 🌊 Floating Add button */
+#addBtn {
+  animation: floatButton 2.5s ease-in-out infinite;
+  transition: transform 0.2s ease;
+}
+
+/* 🛑 Stop floating when cursor touches */
+#addBtn:hover {
+  animation-play-state: paused;
+  transform: translateY(0); /* stays steady */
+}
+
+/* 🌊 Floating motion */
+@keyframes floatButton {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* 📦 Scrolling container */
+.scroll-container {
+  width: 100%;
+  overflow: hidden;
+  border: 2px solid #ffffff; /* white border */
+  background-color: transparent;
+  padding: 8px 0;
+  margin: 15px 0;
+}
+
+/* ➡️➡️ Scrolling text */
+.scroll-text {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff; /* black text */
+  padding-left: 100%;
+  animation: scrollLeft 20s linear infinite;
+}
+
+/* 🔁 Right to Left animation */
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+
+/* Completed task styling */
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  opacity: 0.7;
+}

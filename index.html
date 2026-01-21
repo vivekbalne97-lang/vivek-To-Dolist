@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Professional To‑Do List</title>
+  <link rel="stylesheet" href="styles.css" />
+  
+</head>
+<body>
+<div class="scroll-container">
+  <div class="scroll-text">
+    Welcome to my Professional To-Do List Application 🚀 Stay productive and organized! Create a schedule to remind Yourself! Stay Connected for more updates!!!
+  </div>
+</div>
+
+
+    <div id="fire-container"></div>
+
+  <div class="container">
+    <!-- header with total counts -->
+    <div class="header">
+      <div class="counts">
+        <span id="totalCount">Total tasks: 0</span>
+        <span class="separator">|</span>
+        <span id="doneCount">Completed: 0</span>
+      </div>
+    </div>
+
+    <!-- input row -->
+    <div class="input-row">
+      <input type="text" id="taskInput" placeholder="Enter new task" />
+      <button id="addBtn">Add</button>
+    </div>
+
+    <!-- task list -->
+    <ul id="taskList" class="task-list"></ul>
+</div>
+
+<!-- JAVA script starts from here -->
+
+<script>
+// ===== ELEMENT REFERENCES =====
+const totalCountEl = document.getElementById("totalCount");
+const doneCountEl = document.getElementById("doneCount");
+const taskList = document.getElementById("taskList");
+const addBtn = document.getElementById("addBtn");
+const taskInput = document.getElementById("taskInput");
+const fireContainer = document.getElementById("fire-container");
+
+// ===== COUNTERS =====
+let total = 0;
+let done = 0;
+
+// ===== UPDATE COUNTS =====
+function updateCounts() {
+  totalCountEl.textContent = `Total tasks: ${total}`;
+  doneCountEl.textContent = `Completed: ${done}`;
+}
+
+// ===== FIRE EFFECT FUNCTION 🔥 =====
+function createFire() {
+  for (let i = 0; i < 15; i++) {
+    const fire = document.createElement("div");
+    fire.className = "fire";
+
+    fire.style.left = `${Math.random() * 60 - 30}px`;
+    fire.style.animationDuration = `${3 + Math.random()* 5}s`;
+
+    fireContainer.appendChild(fire);
+
+    setTimeout(() => {
+      fire.remove();
+    }, 7000);
+  }
+}
+
+// ===== ADD TASK =====
+addBtn.addEventListener("click", () => {
+  const text = taskInput.value.trim();
+  if (text === "") return;
+
+  // 🔥 Fire animation
+  createFire();
+
+  total++;
+
+  const li = document.createElement("li");
+  li.className = "task-item";
+
+  // Task text
+  const taskText = document.createElement("span");
+  taskText.className = "task-text";
+  taskText.textContent = text;
+
+  // Button group
+  const btnGroup = document.createElement("div");
+  btnGroup.className = "btn-group";
+
+  // Done button
+  const doneBtn = document.createElement("button");
+  doneBtn.className = "btn done";
+  doneBtn.textContent = "Done";
+  doneBtn.addEventListener("click", () => {
+    if (!li.classList.contains("completed")) {
+      li.classList.add("completed");
+      done++;
+      updateCounts();
+    }
+  });
+
+  // Remove button
+  const removeBtn = document.createElement("button");
+  removeBtn.className = "btn remove";
+  removeBtn.textContent = "Remove";
+  removeBtn.addEventListener("click", () => {
+    if (li.classList.contains("completed")) {
+      done--;
+    }
+    total--;
+    li.remove();
+    updateCounts();
+  });
+
+  // Append buttons
+  btnGroup.appendChild(doneBtn);
+  btnGroup.appendChild(removeBtn);
+
+  // Append elements
+  li.appendChild(taskText);
+  li.appendChild(btnGroup);
+  taskList.appendChild(li);
+
+  taskInput.value = "";
+  taskInput.focus();
+  updateCounts();
+});
+
+// ===== ENTER KEY SUPPORT =====
+taskInput.addEventListener("keypress", (e) => {
+  if (e.key === "Enter") {
+    addBtn.click();
+  }
+});
+</script>
+
+</body>
+</html>
